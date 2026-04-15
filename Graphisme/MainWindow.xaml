@@ -1,0 +1,217 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Title="Système de Gestion de Bibliothèque" Height="700" Width="1000" WindowStartupLocation="CenterScreen">
+    <Grid Background="#F5F5F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2C3E50">
+            <TextBlock Text="📚 Smart Library - Gestion de Bibliothèque" 
+                       Foreground="White" FontSize="18" FontWeight="Bold" 
+                       VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Contenu avec Tabs -->
+        <TabControl Grid.Row="1" Margin="10">
+            <!-- Onglet Livres -->
+            <TabItem Header="📕 Livres" Padding="10,5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Formulaire Livre -->
+                    <GroupBox Grid.Row="0" Header="Ajouter/Modifier Livre" Margin="10">
+                        <StackPanel Margin="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="Titre:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                                <TextBox x:Name="TitreLivre" Grid.Row="0" Grid.Column="1" Margin="5" Height="30"/>
+
+                                <TextBlock Text="Auteur:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                                <TextBox x:Name="AuteurLivre" Grid.Row="1" Grid.Column="1" Margin="5" Height="30"/>
+
+                                <TextBlock Text="Maison d'édition:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                                <TextBox x:Name="EditionLivre" Grid.Row="2" Grid.Column="1" Margin="5" Height="30"/>
+
+                                <TextBlock Text="Catégorie:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                                <TextBox x:Name="CategorieLivre" Grid.Row="3" Grid.Column="1" Margin="5" Height="30"/>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Margin="5">
+                                <Button Content="➕ Ajouter" Click="BtnAjouterLivre_Click" Width="100"/>
+                                <Button Content="🔄 Actualiser" Click="BtnActualiserLivres_Click" Width="100"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Liste Livres -->
+                    <DataGrid Grid.Row="1" x:Name="DataGridLivres" AutoGenerateColumns="False" 
+                              CanUserAddRows="False" Background="White" Margin="10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id_livre}" Width="50" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Titre" Binding="{Binding Titre}" Width="150"/>
+                            <DataGridTextColumn Header="Auteur" Binding="{Binding Auteur}" Width="120"/>
+                            <DataGridTextColumn Header="Édition" Binding="{Binding Maison_edition}" Width="120"/>
+                            <DataGridTextColumn Header="Catégorie" Binding="{Binding Categorie}" Width="100"/>
+                            <DataGridTextColumn Header="Quantité" Binding="{Binding Quantite}" Width="80"/>
+                            <DataGridCheckBoxColumn Header="Disponible" Binding="{Binding Disponible}" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Onglet Abonnés -->
+            <TabItem Header="👥 Abonnés" Padding="10,5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Formulaire Abonné -->
+                    <GroupBox Grid.Row="0" Header="Ajouter/Modifier Abonné" Margin="10">
+                        <StackPanel Margin="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="Nom:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                                <TextBox x:Name="NomAbonne" Grid.Row="0" Grid.Column="1" Margin="5" Height="30"/>
+
+                                <TextBlock Text="Prénom:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                                <TextBox x:Name="PrenomAbonne" Grid.Row="1" Grid.Column="1" Margin="5" Height="30"/>
+
+                                <TextBlock Text="Email:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                                <TextBox x:Name="EmailAbonne" Grid.Row="2" Grid.Column="1" Margin="5" Height="30"/>
+
+                                <TextBlock Text="Téléphone:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                                <TextBox x:Name="TelAbonne" Grid.Row="3" Grid.Column="1" Margin="5" Height="30"/>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Margin="5">
+                                <Button Content="➕ Ajouter" Click="BtnAjouterAbonne_Click" Width="100"/>
+                                <Button Content="🔄 Actualiser" Click="BtnActualiserAbonnes_Click" Width="100"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Liste Abonnés -->
+                    <DataGrid Grid.Row="1" x:Name="DataGridAbonnes" AutoGenerateColumns="False" 
+                              CanUserAddRows="False" Background="White" Margin="10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id_abonnes}" Width="50" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="100"/>
+                            <DataGridTextColumn Header="Prénom" Binding="{Binding Prenom}" Width="100"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="150"/>
+                            <DataGridTextColumn Header="Téléphone" Binding="{Binding Tel}" Width="100"/>
+                            <DataGridTextColumn Header="Adresse" Binding="{Binding Adresse}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Onglet Emprunts -->
+            <TabItem Header="📤 Emprunts" Padding="10,5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Formulaire Emprunt -->
+                    <GroupBox Grid.Row="0" Header="Ajouter Emprunt" Margin="10">
+                        <StackPanel Margin="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="ID Abonné:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                                <TextBox x:Name="IdAbonneEmprunt" Grid.Row="0" Grid.Column="1" Margin="5" Height="30"/>
+
+                                <TextBlock Text="ID Livre:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                                <TextBox x:Name="IdLivreEmprunt" Grid.Row="1" Grid.Column="1" Margin="5" Height="30"/>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Margin="5">
+                                <Button Content="➕ Ajouter Emprunt" Click="BtnAjouterEmprunt_Click" Width="130"/>
+                                <Button Content="🔄 Actualiser" Click="BtnActualiserEmprunts_Click" Width="100"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Liste Emprunts -->
+                    <DataGrid Grid.Row="1" x:Name="DataGridEmprunts" AutoGenerateColumns="False" 
+                              CanUserAddRows="False" Background="White" Margin="10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID Emprunt" Binding="{Binding Id_emprunt}" Width="80" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="ID Abonné" Binding="{Binding Abonnes.Id_abonnes}" Width="80"/>
+                            <DataGridTextColumn Header="Abonné" Binding="{Binding Abonnes.Nom}" Width="100"/>
+                            <DataGridTextColumn Header="Livre" Binding="{Binding Livre.Titre}" Width="150"/>
+                            <DataGridTextColumn Header="Date Emprunt" Binding="{Binding Date_emprunt, StringFormat=dd/MM/yyyy}" Width="120"/>
+                            <DataGridTextColumn Header="Date Retour" Binding="{Binding Date_retour, StringFormat=dd/MM/yyyy}" Width="120"/>
+                            <DataGridTextColumn Header="Statut" Binding="{Binding Statut}" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Onglet Retours -->
+            <TabItem Header="📥 Retours" Padding="10,5">
+                <DataGrid x:Name="DataGridRetours" AutoGenerateColumns="False" 
+                          CanUserAddRows="False" Background="White" Margin="10">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID Retour" Binding="{Binding Id_retour}" Width="80" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Livre" Binding="{Binding Livre.Titre}" Width="150"/>
+                        <DataGridTextColumn Header="Abonné" Binding="{Binding Abonne.Nom}" Width="100"/>
+                        <DataGridTextColumn Header="Date Retour" Binding="{Binding Date_retour, StringFormat=dd/MM/yyyy}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <!-- Onglet Pénalités -->
+            <TabItem Header="⚠️ Pénalités" Padding="10,5">
+                <DataGrid x:Name="DataGridPenalites" AutoGenerateColumns="False" 
+                          CanUserAddRows="False" Background="White" Margin="10">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID Pénalité" Binding="{Binding Id_penalite}" Width="80" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Abonné" Binding="{Binding Abonne.Nom}" Width="100"/>
+                        <DataGridTextColumn Header="Montant" Binding="{Binding Montant, StringFormat=C}" Width="80"/>
+                        <DataGridTextColumn Header="Raison" Binding="{Binding Raison}" Width="200"/>
+                        <DataGridTextColumn Header="Date" Binding="{Binding Date_penalite, StringFormat=dd/MM/yyyy}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
